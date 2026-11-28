@@ -75,7 +75,7 @@ def main():
     srv = ThreadingHTTPServer(("0.0.0.0" if a.rede else "127.0.0.1", a.porta),
                               functools.partial(Handler, directory=str(PASTA)))
     url = f"http://localhost:{a.porta}"
-    print(f"\n  ⚡ Super Faísca rodando em {url}")
+    print(f"\n  ⚡ Eduke Kids rodando em {url}")
     if a.rede:
         print(f"  No tablet (mesma rede): http://{ip_local()}:{a.porta}")
     print("  Para fechar: Ctrl+C\n")

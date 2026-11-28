@@ -1317,7 +1317,7 @@ function ligarPais() {
     const blob = new Blob([Motor.exportar()], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `super-faisca-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `eduke-kids-backup-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     avisoPais("Backup salvo na pasta de downloads ✓");

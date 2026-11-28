@@ -276,7 +276,7 @@ const Conta = (() => {
         linhas.push(`<p>Chave Pix: <b class="pix">${esc(CFG.pixChave)}</b> <button class="link" id="copiar-pix">copiar</button></p>`);
       }
       if (CFG.whatsapp) {
-        const txt = encodeURIComponent(`Olá! Quero liberar o Super Faísca. Meu e-mail de cadastro é: ${sessao?.email || ""}`);
+        const txt = encodeURIComponent(`Olá! Quero liberar o Eduke Kids. Meu e-mail de cadastro é: ${sessao?.email || ""}`);
         linhas.push(`<a class="btn btn-verde" href="https://wa.me/${CFG.whatsapp.replace(/\D/g, "")}?text=${txt}" target="_blank" rel="noopener">Enviar comprovante pelo WhatsApp</a>`);
       }
       pg.innerHTML = linhas.join("");

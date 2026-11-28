@@ -1,4 +1,4 @@
-# ⚡ Super Faísca — Letras & Números (versão 3)
+# ⚡ Eduke Kids — Letras & Números (versão 3)
 
 App educativo para crianças de 4 a 9 anos aprenderem a **ler, escrever e fazer contas**. Tem duas trilhas de **100 lições** cada e dois personagens originais: o **Super Faísca** e a **Fada Lumi**. Roda no próprio aparelho e funciona sem internet.
 

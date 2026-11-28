@@ -674,3 +674,8 @@ select { font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 1
   .escolha .heroi-slot.grande { width: 220px; height: 300px; }
   .colecao > .heroi-slot.grande, .fim-box > .heroi-slot.grande, .inicio-box > .heroi-slot.grande { width: 210px; height: 290px; --raio-orbita: 106px; }
 }
+.titulo-app .kids b { font-weight: inherit; }
+.titulo-app .kids b:nth-child(1) { color: #ff4d6d; }
+.titulo-app .kids b:nth-child(2) { color: #e8a600; }
+.titulo-app .kids b:nth-child(3) { color: #1fb86c; }
+.titulo-app .kids b:nth-child(4) { color: #8e5bea; }
