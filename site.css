@@ -1,0 +1,288 @@
+/* Site de entrada do Eduke Kids (tela-login): aparece para quem ainda não entrou na conta.
+   Tudo aqui fica dentro de .site para não mexer no visual do app.
+   Fontes: Fredoka (títulos) e Nunito (texto), carregadas pelo site.js só quando o site aparece. */
+.site {
+  --bg: #ffffff; --paper: #eef6ff; --card: #ffffff;
+  --ink: #0b2a6b; --ink2: #47618f; --line: #d6e5f7;
+  --sky1: #7fd3ff; --sky2: #2276e8; --cloud: #ffffff; --navbg: rgba(34, 118, 232, .9);
+  --sun: #ffc928; --sun2: #f2a900; --pink: #ff4d6d; --green: #1fb86c; --purple: #8e5bea; --orange: #ff8a1f; --navy: #0b2a6b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .site {
+    --bg: #0a1633; --paper: #0f2149; --card: #15295a;
+    --ink: #eaf2ff; --ink2: #a9bedf; --line: #26437c;
+    --sky1: #173c86; --sky2: #0b1d4a; --cloud: #0a1633; --navbg: rgba(11, 29, 74, .9);
+    color-scheme: dark;
+  }
+}
+.site.tela { position: fixed; inset: 0; z-index: 5; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth; scroll-padding-top: 76px; }
+.site.tela.ativa { display: block; animation: none; }
+.site { background: var(--bg); color: var(--ink); font: 17px/1.6 Nunito, "Segoe UI", system-ui, sans-serif;
+  user-select: text; -webkit-user-select: text; text-align: left; }
+.site * { box-sizing: border-box; min-width: 0; }
+.site img { max-width: 100%; display: block; }
+.site h1, .site h2, .site h3 { font-family: Fredoka, "Segoe UI", sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; color: inherit; }
+.site h2 { font-size: clamp(32px, 4.2vw, 52px); }
+.site h3 { font-size: 22px; letter-spacing: -.01em; }
+.site p { margin: 0; }
+.site a { color: inherit; }
+.site .wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+.site .band { padding: clamp(56px, 8vw, 112px) 0; }
+.site .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink2); max-width: 36em; }
+.site .s-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font: 700 17px Nunito, "Segoe UI", sans-serif; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; transition: transform .15s; }
+.site .s-btn:hover { transform: translateY(-2px); }
+.site .s-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.site .s-btn:focus-visible, .site a:focus-visible, .site summary:focus-visible, .site input:focus-visible, .site button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.site .sun { background: var(--sun); color: var(--navy); box-shadow: 0 5px 0 var(--sun2); }
+.site .ghost { background: rgba(255, 255, 255, .18); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); }
+.site .kids b { font-weight: inherit; }
+.site .kids b:nth-child(1) { color: var(--pink); } .site .kids b:nth-child(2) { color: var(--sun); }
+.site .kids b:nth-child(3) { color: var(--green); } .site .kids b:nth-child(4) { color: #b98cff; }
+
+/* navegação */
+.site .nav { position: sticky; top: 0; z-index: 20; background: var(--navbg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; }
+.site .nav .wrap { display: flex; align-items: center; gap: 20px; height: 68px; }
+.site .logo { font: 700 27px Fredoka, "Segoe UI", sans-serif; text-decoration: none; color: #fff; letter-spacing: -.01em; margin-right: auto; }
+.site .nav .links { display: flex; gap: 22px; font-weight: 700; }
+.site .nav .links a { text-decoration: none; opacity: .9; }
+.site .nav .s-btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.site .nav .entrar { color: #fff; font-weight: 800; text-decoration: none; }
+
+/* topo */
+.site .hero { position: relative; background: linear-gradient(180deg, var(--sky2), var(--sky1) 120%); color: #fff; overflow: hidden; }
+.site .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px;
+  min-height: min(calc(100vh - 68px), 780px); padding-top: 32px; padding-bottom: 150px; }
+.site .hero h1 { font-size: clamp(42px, 6vw, 76px); margin-bottom: 22px; }
+.site .hero h1 span { color: var(--sun); }
+.site .hero .lead { color: rgba(255, 255, 255, .88); margin-bottom: 30px; }
+.site .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+.site .selos { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 700; font-size: 15px; }
+.site .selos span { display: inline-flex; align-items: center; gap: 8px; }
+.site .selos svg { width: 20px; height: 20px; flex: none; }
+.site .cena { position: relative; height: min(600px, 72vw); max-height: 620px; }
+.site .fone { position: relative; aspect-ratio: 600 / 1298; border-radius: 44px; background: #0d1b3d; padding: 11px; box-shadow: 0 30px 60px -20px rgba(5, 20, 60, .55); }
+.site .fone > div { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #cfeaff; }
+.site .fone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.site .cena .fone { position: absolute; left: 50%; top: 0; width: min(270px, 42%);
+  transform: translateX(-50%) rotate(calc(var(--p, 0) * -6deg)) translateY(calc(var(--p, 0) * -40px)); }
+.site .s-heroi { position: absolute; bottom: 40px; width: min(190px, 30%); filter: drop-shadow(0 14px 10px rgba(5, 20, 60, .3)); transform: translateY(calc(var(--p, 0) * 60px)); }
+.site .s-heroi.f { left: -2%; } .site .s-heroi.l { right: -2%; }
+.site .s-peca { position: absolute; display: grid; place-items: center; font: 700 34px Fredoka, "Segoe UI", sans-serif; color: #fff; border-radius: 20px; width: 74px; height: 74px;
+  box-shadow: 0 6px 0 rgba(5, 20, 60, .25); transform: translateY(calc(var(--p, 0) * var(--v))) rotate(var(--r)); }
+.site .nuvem { position: absolute; left: 0; right: 0; bottom: -1px; height: 170px; color: var(--cloud); }
+.site .nuvem svg { width: 100%; height: 100%; display: block; }
+
+/* frase que acende */
+.site .dor p { font: 600 clamp(26px, 3.4vw, 42px)/1.25 Fredoka, "Segoe UI", sans-serif; max-width: 24ch; letter-spacing: -.01em; }
+.site .dor p span { opacity: .3; transition: opacity .25s; }
+.site .dor p span.on { opacity: 1; }
+.site .dor .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.site .dor aside { font-weight: 700; color: var(--ink2); border-left: 4px solid var(--sun); padding-left: 18px; }
+
+/* passos com o telefone fixo */
+.site .como { background: var(--paper); }
+.site .como .s-topo { margin-bottom: 24px; }
+.site .passos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 48px; }
+.site .passo { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 30em; opacity: .45; transition: opacity .3s; }
+.site .passo.on { opacity: 1; }
+.site .passo .ic { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; color: #fff; }
+.site .passo .ic svg { width: 30px; height: 30px; }
+.site .passo h3 { font-size: clamp(28px, 3vw, 38px); }
+.site .passo p { color: var(--ink2); font-size: 18px; }
+.site .passo .mini { display: none; }
+.site .fixo { position: sticky; top: calc(50vh - min(310px, 40vh) + 30px); height: min(620px, 80vh); display: flex; justify-content: center; }
+.site .fixo .fone { height: 100%; width: auto; }
+.site #fone-passos img { opacity: 0; transition: opacity .35s; }
+.site #fone-passos img.on { opacity: 1; }
+.site .toque { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 5px solid var(--sun); opacity: 0; pointer-events: none; }
+.site .toque.on { animation: s-toque 1.4s ease-out infinite; }
+@keyframes s-toque { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.site .pontos { position: absolute; right: -28px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+.site .pontos i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
+.site .pontos i.on { background: var(--orange); transform: scale(1.3); }
+
+/* frase da marca: Pequenos momentos. Grandes aprendizados. */
+.site .frase { position: relative; height: 210vh; background: linear-gradient(180deg, #0b2a6b, #102f7d 60%, #0b2a6b); color: #fff; }
+.site .frase .sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden; padding: 0 16px; }
+.site .frase p { font-family: Fredoka, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.02; position: relative; z-index: 1; }
+.site .frase .f1 { font-size: clamp(30px, 4.6vw, 58px); opacity: var(--a1, 0); transform: translateY(calc((1 - var(--a1, 0)) * 24px)); color: #cfe0ff; }
+.site .frase .f2 { font-size: clamp(46px, 10vw, 150px); color: var(--sun); margin-top: .12em; opacity: var(--a2, 0);
+  transform: scale(calc(.35 + var(--e2, 0) * .65)); transform-origin: 50% 40%; }
+.site .frase .f3 { margin-top: 28px; font: 700 clamp(16px, 1.6vw, 20px)/1.5 Nunito, "Segoe UI", sans-serif; color: #cfe0ff; max-width: 34em;
+  opacity: var(--a3, 0); position: relative; z-index: 1; }
+.site .momentos { position: absolute; inset: 0; pointer-events: none; }
+.site .momentos i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; opacity: 0;
+  transform: scale(.2); transition: opacity .35s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.site .momentos i.on { opacity: .9; transform: scale(var(--g, 1)); }
+
+/* trilha */
+.site .trilha .s-topo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 40px; }
+.site .cont { display: flex; gap: 36px; flex-wrap: wrap; }
+.site .cont b { display: block; font: 700 clamp(54px, 7vw, 88px)/1 Fredoka, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.site .cont span { font-weight: 700; color: var(--ink2); }
+.site .estradas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.site .estrada { background: var(--paper); border-radius: 28px; padding: 22px 20px 10px; }
+.site .estrada h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.site .estrada h3 i { width: 14px; height: 14px; border-radius: 50%; }
+.site .fig { position: relative; height: 620px; }
+.site .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.site .rot { position: absolute; transform: translateY(-50%); font-weight: 800; font-size: 16px; line-height: 1.25; max-width: 46%; transition: opacity .3s; }
+.site .rot small { display: block; font-weight: 600; color: var(--ink2); font-size: 14px; }
+.site .rot.off { opacity: .45; }
+
+/* personagens */
+.site .herois { background: linear-gradient(180deg, var(--sky2), var(--sky1) 140%); color: #fff; height: 240vh; }
+.site .herois .sticky { position: sticky; top: 68px; min-height: calc(100vh - 68px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+.site .herois .lead { color: rgba(255, 255, 255, .85); }
+.site .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.site .card-h { border-radius: 30px; padding: 22px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 18px; align-items: center;
+  background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .3); }
+.site .palco { position: relative; aspect-ratio: 330 / 533; max-height: 340px; }
+.site .palco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(.92); transition: opacity .4s, transform .4s; }
+.site .palco img.on { opacity: 1; transform: none; }
+.site .card-h h3 { font-size: 26px; }
+.site .card-h .roupa { font-weight: 800; font-size: 19px; margin: 6px 0 14px; color: var(--sun); }
+.site .s-barra { height: 12px; border-radius: 9px; background: rgba(255, 255, 255, .25); overflow: hidden; }
+.site .s-barra i { display: block; height: 100%; width: 0; background: var(--sun); border-radius: 9px; }
+.site .marcos { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-top: 6px; opacity: .9; }
+.site .s-premios { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.site .s-premios span { background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 15px; transition: transform .3s, opacity .3s; }
+.site .s-premios span.off { opacity: .45; transform: scale(.95); }
+.site .s-premios span em { font-style: normal; color: var(--orange); }
+
+/* pais */
+.site .pais { background: var(--paper); }
+.site .pais .wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
+.site .pais .fone { width: min(300px, 100%); margin: 0 auto; transform: translateY(calc(var(--p, 0) * -30px)); }
+.site .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; margin-top: 32px; }
+.site .lista div { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
+.site .lista svg { width: 46px; height: 46px; padding: 10px; border-radius: 14px; background: var(--card); color: var(--orange); box-shadow: 0 0 0 1px var(--line); }
+.site .lista b { display: block; font-size: 18px; line-height: 1.3; }
+.site .lista span { color: var(--ink2); font-size: 16px; }
+
+/* método */
+.site .metodo .s-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+.site .metodo article { background: var(--paper); border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.site .metodo .ilu { height: 120px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 700 30px Fredoka, "Segoe UI", sans-serif; }
+.site .tile { display: grid; place-items: center; min-width: 62px; height: 62px; padding: 0 12px; border-radius: 16px; color: #fff; box-shadow: 0 5px 0 rgba(5, 20, 60, .18); }
+.site .metodo p { color: var(--ink2); }
+.site .bolha { background: var(--card); border-radius: 20px; padding: 12px 18px; font-size: 22px; box-shadow: 0 0 0 2px var(--line); color: var(--ink); }
+
+/* preço */
+.site .s-preco { background: linear-gradient(180deg, var(--sky2), var(--sky1) 150%); color: #fff; }
+.site .s-preco .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.site .ticket { background: var(--card); color: var(--ink); border-radius: 32px; padding: 34px; box-shadow: 0 24px 50px -20px rgba(5, 20, 60, .5); }
+.site .ticket .gratis { font: 700 clamp(42px, 5vw, 60px)/1 Fredoka, "Segoe UI", sans-serif; }
+.site .ticket .valor { font-size: 20px; font-weight: 800; margin: 10px 0 4px; }
+.site .ticket .valor b { font: 700 34px Fredoka, "Segoe UI", sans-serif; white-space: nowrap; }
+.site .ticket ul { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 10px; }
+.site .ticket li { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+.site .ticket li svg { flex: none; width: 22px; height: 22px; color: var(--green); margin-top: 2px; }
+.site .linha-t { display: grid; gap: 0; margin-top: 28px; }
+.site .linha-t div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding-bottom: 22px; position: relative; }
+.site .linha-t div::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: rgba(255, 255, 255, .45); }
+.site .linha-t div:last-child::before { display: none; }
+.site .linha-t i { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--navy); display: grid; place-items: center; font: 700 18px Fredoka, "Segoe UI", sans-serif; font-style: normal; }
+.site .linha-t b { display: block; font-size: 19px; }
+.site .linha-t span { color: rgba(255, 255, 255, .85); }
+
+/* dúvidas */
+.site .faq .s-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin-top: 32px; align-items: start; }
+.site details { background: var(--paper); border-radius: 20px; padding: 0 22px; }
+.site summary { cursor: pointer; font-weight: 800; font-size: 18px; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.site summary::-webkit-details-marker { display: none; }
+.site summary::after { content: "+"; font: 700 26px/1 Fredoka, "Segoe UI", sans-serif; color: var(--orange); }
+.site details[open] summary::after { content: "–"; }
+.site details p { padding-bottom: 20px; color: var(--ink2); }
+
+/* entrar (o formulário é o login de verdade, controlado pelo conta.js) */
+.site .entrar-s { background: var(--paper); min-height: calc(100vh - 68px); display: flex; align-items: center; }
+.site .entrar-s .wrap { width: 100%; }
+.site .entrar-s .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.site .s-par { display: flex; align-items: flex-end; gap: 8px; margin-top: 28px; max-width: 360px; }
+.site .s-par img { width: 50%; }
+.site .s-login { background: var(--card); border-radius: 30px; padding: 30px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(5, 20, 60, .35); }
+.site .s-abas { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border-radius: 999px; padding: 5px; margin-bottom: 22px; }
+.site .s-abas button { min-height: 44px; border: 0; border-radius: 999px; background: none; font: 800 16px Nunito, "Segoe UI", sans-serif; color: var(--ink2); cursor: pointer; }
+.site .s-abas button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(5, 20, 60, .12); }
+.site .s-login-tit { font-size: 28px; }
+.site .s-login-sub { color: var(--ink2); font-weight: 700; margin: 6px 0 16px; }
+.site .s-login.com-abas .s-login-tit { display: none; }
+.site .s-login.com-abas #lnk-criar, .site .s-login.com-abas #lnk-entrar { display: none; }
+.site .google { width: 100%; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.site .google svg { width: 22px; height: 22px; }
+.site .ou { display: flex; align-items: center; gap: 12px; color: var(--ink2); font-size: 14px; font-weight: 700; margin: 18px 0 6px; }
+.site .ou::before, .site .ou::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.site .s-login label { display: block; font-weight: 800; font-size: 15px; margin: 12px 0 0; }
+.site .s-login label input { margin-top: 6px; }
+.site .s-login input { display: block; width: 100%; max-width: none; min-height: 50px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+  font: 600 16px Nunito, "Segoe UI", sans-serif; padding: 0 16px; }
+.site .s-login .aceite { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: 14px; line-height: 1.45; margin-top: 16px; color: var(--ink2); }
+.site .s-login .aceite input { width: 22px; height: 22px; min-height: 0; flex: none; margin: 1px 0 0; accent-color: var(--green); }
+.site .s-login .aceite a { color: var(--ink); font-weight: 800; }
+.site #btn-login { width: 100%; margin-top: 20px; }
+.site .s-login .login-msg { margin: 12px 0 0; font-weight: 700; min-height: 1.4em; color: #e11d48; }
+.site .s-login .login-msg.ok { color: var(--green); }
+.site .s-login .peq { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 15px; font-weight: 700; }
+.site .s-login .peq span { color: var(--ink2); }
+.site .s-login .link { background: none; border: 0; padding: 4px 0; color: var(--ink); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+/* rodapé */
+.site footer { background: var(--navy); color: #cfe0ff; padding: 48px 0 110px; }
+.site footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+.site footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-weight: 700; }
+.site footer nav a { text-decoration: none; }
+.site footer .lema { font: 700 20px Fredoka, "Segoe UI", sans-serif; color: var(--sun); margin-top: 10px; }
+.site .barra-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; display: none; transform: translateY(130%); transition: transform .3s; }
+.site .barra-cta.on { transform: none; }
+.site .barra-cta .s-btn { width: 100%; }
+
+/* só o formulário: app instalado, troca de senha, completar cadastro */
+.site.compacto .nav .links, .site.compacto .nav .entrar, .site.compacto .nav .s-btn, .site.compacto .barra-cta,
+.site.compacto main > section:not(#entrar), .site.compacto footer nav { display: none !important; }
+
+/* telas médias */
+@media (max-width: 980px) {
+  .site .nav .links { display: none; }
+  .site .metodo .s-grade { grid-template-columns: minmax(0, 1fr); }
+  .site .metodo article { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; }
+  .site .metodo article h3, .site .metodo article p { grid-column: 2; }
+  .site .metodo .ilu { grid-row: 1 / 3; }
+}
+@media (max-width: 820px) {
+  .site .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 130px; }
+  .site .cena { height: min(520px, 118vw); }
+  .site .dor .wrap, .site .trilha .s-topo, .site .pais .wrap, .site .s-preco .wrap, .site .entrar-s .wrap { grid-template-columns: minmax(0, 1fr); }
+  .site .passos { grid-template-columns: minmax(0, 1fr); }
+  .site .fixo { display: none; }
+  .site .passo { min-height: 0; opacity: 1; padding: 26px 0; display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 6px 20px; align-items: center; max-width: none; }
+  .site .passo .ic, .site .passo h3, .site .passo p { grid-column: 1; }
+  .site .passo .mini { display: block; grid-column: 2; grid-row: 1 / 4; border-radius: 22px; border: 6px solid #0d1b3d; box-shadow: 0 14px 30px -14px rgba(5, 20, 60, .5); }
+  .site .estradas, .site .duo, .site .lista, .site .faq .s-grade { grid-template-columns: minmax(0, 1fr); }
+  .site .herois { height: auto; }
+  .site .herois .sticky { position: static; min-height: 0; padding: 64px 0; }
+  .site .card-h { grid-template-columns: 120px minmax(0, 1fr); }
+  .site .pais .fone { width: 240px; }
+  .site .frase { height: 170vh; }
+  .site .barra-cta { display: block; }
+  .site .s-par { max-width: 210px; margin: 18px auto 0; }
+  .site.compacto .s-par { display: none; }
+}
+@media (max-width: 600px) {
+  .site .nav .entrar { display: none; }
+  .site .metodo article { grid-template-columns: minmax(0, 1fr); }
+  .site .metodo article h3, .site .metodo article p, .site .metodo .ilu { grid-column: 1; grid-row: auto; }
+  .site .passo { grid-template-columns: minmax(0, 1fr) 110px; }
+  .site .fig { height: 560px; }
+  .site .s-login { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site.tela { scroll-behavior: auto; }
+  .site * { transition: none !important; animation: none !important; }
+  .site .cena .fone, .site .s-heroi, .site .s-peca, .site .pais .fone { transform: none !important; }
+  .site .cena .fone { transform: translateX(-50%) !important; }
+}

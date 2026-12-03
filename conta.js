@@ -181,15 +181,23 @@ const Conta = (() => {
     ver("#lnk-outra", m === "completar");
     $("#login-senha").autocomplete = m === "entrar" ? "current-password" : "new-password";
     if (m === "completar") $("#login-celular").value = formatarCelular(acesso?.celular || "");
+    if (typeof Site !== "undefined") Site.aoTrocarModo(m);
     msg("");
   }
   const msg = (t, ok = false) => { const e = $("#login-msg"); e.textContent = t; e.classList.toggle("ok", ok); };
 
+  /** Quem já usou o app neste aparelho volta direto para "Entrar"; quem chega pela primeira vez vê o site e "Criar conta". */
+  const K_JA_ENTROU = "superfaisca:ja-entrou";
+  const jaUsou = () => { try { return !!(localStorage.getItem(K_JA_ENTROU) || localStorage.getItem("superfaisca:progresso:v1")); } catch (e) { return false; } };
+  const instalado = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
   function mostrarLogin() {
     document.querySelectorAll(".tela").forEach((t) => t.classList.remove("ativa"));
     $("#tela-login").classList.add("ativa");
-    if (typeof desenharHerois === "function") desenharHerois();
-    trocarModo(["novasenha", "completar"].includes(modo) ? modo : "entrar");
+    const especial = ["novasenha", "completar"].includes(modo);
+    trocarModo(especial ? modo : jaUsou() ? "entrar" : "criar");
+    // App instalado ou troca de senha/cadastro: só o formulário. No navegador: o site inteiro.
+    if (typeof Site !== "undefined") Site.abrir({ compacto: especial || instalado(), direto: jaUsou() });
     if (aviso) { msg(aviso); aviso = ""; }
   }
 
@@ -239,6 +247,7 @@ const Conta = (() => {
 
   function depoisDeEntrar(r) {
     $("#login-senha").value = "";
+    try { localStorage.setItem(K_JA_ENTROU, "1"); } catch (e) { /* sem espaço */ }
     if (precisaCompletar()) { modo = "completar"; return mostrarLogin(); }
     if (r === "bloqueado") return mostrarBloqueio();
     document.querySelectorAll(".tela").forEach((t) => t.classList.remove("ativa"));
@@ -342,5 +351,5 @@ const Conta = (() => {
     $("#btn-sair-conta").onclick = () => { if (confirm("Sair desta conta neste aparelho? O progresso da criança continua salvo aqui.")) sair(true); };
   }
 
-  return { ativo, iniciar, mostrarLogin, mostrarBloqueio, textoInicio, preencherCartao, ligarTelas, checarEmSegundoPlano, sair, _estado: () => ({ sessao, acesso }) };
+  return { ativo, iniciar, mostrarLogin, trocarModo, mostrarBloqueio, textoInicio, preencherCartao, ligarTelas, checarEmSegundoPlano, sair, _estado: () => ({ sessao, acesso }) };
 })();

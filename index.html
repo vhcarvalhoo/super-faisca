@@ -14,42 +14,269 @@
 <title>Eduke Kids — Letras & Números</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eduke Kids — Pequenos momentos. Grandes aprendizados.">
+<meta property="og:description" content="Leitura e matemática para crianças de 4 a 7 anos, em missões curtas com voz, imagens e prêmios. 7 dias grátis.">
+<meta property="og:image" content="https://vhcarvalhoo.github.io/super-faisca/icones/icone-512.png">
+<meta property="og:locale" content="pt_BR">
 </head>
 <body>
 
 <!-- Os personagens são imagens da pasta personagens/ (uma por roupa). Quem monta cada um é desenharHerois() no app.js. -->
 
-<div id="app">
-
-  <!-- LOGIN (só aparece quando o login está configurado em config.js) -->
-  <section id="tela-login" class="tela">
-    <div class="login-box">
-      <div class="login-herois"><div class="heroi-slot medio" data-personagem="faisca"></div><div class="heroi-slot medio" data-personagem="fada"></div></div>
-      <h1 class="titulo-app">Eduke <span class="kids"><b>K</b><b>i</b><b>d</b><b>s</b></span></h1>
-      <p class="subtitulo">Letras &amp; Números</p>
-      <div class="cartao login-cartao">
-        <h2 id="login-titulo">Entrar</h2>
-        <p class="login-sub" id="login-sub">Área do responsável pela criança</p>
-        <div id="area-google" class="escondido">
-          <button id="btn-google" class="btn btn-google btn-largo" type="button"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> <span id="txt-google">Entrar com o Google</span></button>
-          <p class="login-ou"><span>ou com e-mail e senha</span></p>
+<!-- SITE DE ENTRADA + LOGIN: aparece para quem ainda não entrou na conta (só quando o login está configurado em config.js).
+     O formulário do fim é o login de verdade (conta.js); as animações da rolagem ficam no site.js e o visual no site.css. -->
+<section id="tela-login" class="tela site" aria-label="Eduke Kids">
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="#topo">Eduke <span class="kids"><b>K</b><b>i</b><b>d</b><b>s</b></span></a>
+        <nav class="links"><a href="#como">Como funciona</a><a href="#pais">Para os pais</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></nav>
+        <a class="entrar" href="#entrar" data-aba="entrar">Entrar</a>
+        <a class="s-btn sun" href="#entrar" data-aba="criar">Teste grátis</a>
+      </div>
+    </header>
+    
+    <main>
+    <section class="hero" id="topo">
+      <div class="wrap">
+        <div>
+          <h1>Aprender a ler pode ser <span>leve assim.</span></h1>
+          <p class="lead">Letras, sílabas e números em missões de poucos minutos, com voz, imagens e prêmios. Feito para crianças de 4 a 7 anos, do jeito que a alfabetização funciona.</p>
+          <div class="acoes">
+            <a class="s-btn sun" href="#entrar" data-aba="criar">Começar 7 dias grátis</a>
+            <a class="s-btn ghost" href="#como">Ver como funciona</a>
+          </div>
+          <div class="selos">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem cartão de crédito</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem anúncios</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funciona sem internet</span>
+          </div>
         </div>
-        <label id="lbl-nome" class="escondido">Seu nome <input id="login-nome" autocomplete="name" maxlength="60"></label>
-        <label id="lbl-celular" class="escondido">Celular com DDD (WhatsApp) <input id="login-celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(11) 91234-5678"></label>
-        <label>E-mail <input id="login-email" type="email" autocomplete="email" inputmode="email"></label>
-        <label id="lbl-senha">Senha <input id="login-senha" type="password" autocomplete="current-password" minlength="6"></label>
-        <label id="lbl-aceite" class="aceite escondido"><input type="checkbox" id="login-aceite"> <span>Sou maior de 18 anos, responsável pela criança, e li a <a href="privacidade.html" target="_blank">política de privacidade</a>.</span></label>
-        <button id="btn-login" class="btn btn-azul btn-largo">Entrar</button>
-        <p id="login-msg" class="login-msg"></p>
-        <div class="login-links">
-          <button id="lnk-criar" class="link">Criar conta — 7 dias grátis</button>
-          <button id="lnk-esqueci" class="link">Esqueci minha senha</button>
-          <button id="lnk-entrar" class="link escondido">Já tenho conta: entrar</button>
-          <button id="lnk-outra" class="link escondido">Usar outra conta</button>
+        <div class="cena" data-scroll>
+          <div class="s-peca" style="left:4%;top:6%;background:var(--pink);--v:-90px;--r:-10deg">A</div>
+          <div class="s-peca" style="right:6%;top:2%;background:var(--green);--v:-140px;--r:9deg">1</div>
+          <div class="s-peca" style="left:12%;top:46%;background:var(--purple);--v:-60px;--r:7deg;width:92px">BA</div>
+          <div class="s-peca" style="right:2%;top:42%;background:var(--orange);--v:-110px;--r:-8deg">+</div>
+          <div class="fone"><div><img loading="lazy" class="on" src="site/silaba-b.webp" alt="Tela do app: B mais I forma BI, resposta certa"></div></div>
+          <img loading="lazy" class="s-heroi f" src="personagens/faisca-basico.webp" alt="Super Faísca">
+          <img loading="lazy" class="s-heroi l" src="personagens/fada-basica.webp" alt="Fada Lumi">
         </div>
       </div>
-    </div>
-  </section>
+      <div class="nuvem"><svg viewBox="0 0 1440 170" preserveAspectRatio="none" fill="currentColor"><path d="M0 170V96c60-30 120-38 190-20 40-50 130-62 190-24 50-40 140-44 200-6 60-46 170-48 230 0 50-34 140-36 190 4 60-44 170-40 220 8 70-22 150-14 220 26V170Z"/></svg></div>
+    </section>
+    
+    <section class="band dor">
+      <div class="wrap">
+        <p data-palavras>Você quer ajudar seu filho a ler, mas não sabe por onde começar. A tela vira um desenho atrás do outro, e a lição de casa termina em choro. No Eduke Kids, cada dia tem uma missão curta, que ele consegue fazer sozinho e você acompanha de perto.</p>
+        <aside>15 minutos por dia, no ritmo dele. Você escolhe o limite de tempo, e o app avisa a hora da pausa.</aside>
+      </div>
+    </section>
+    
+    <section class="band como" id="como">
+      <div class="wrap">
+        <div class="s-topo"><h2>Como funciona uma missão</h2></div>
+        <div class="passos">
+          <div class="lista-passos">
+            <div class="passo" data-telas="letra-a" data-toque="23.3,59.8">
+              <div class="ic" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3 3 0 0 1-6 0"/><path d="M15 8.5a3 3 0 1 0-6 0"/></svg></div>
+              <h3>Ele ouve a pergunta</h3>
+              <p>O app fala cada pergunta em voz alta e mostra o texto na tela. Não precisa saber ler para começar.</p>
+              <img class="mini" src="site/letra-a.webp" alt="Pergunta: com que letra começa abelha?" loading="lazy">
+            </div>
+            <div class="passo" data-telas="letra-b" data-toque="23.3,59.8">
+              <div class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L9 15"/></svg></div>
+              <h3>Toca e comemora</h3>
+              <p>Acertou? Festa na hora. Errou? Aparece "Quase! Tente de novo." com uma dica, sem bronca. O que ele errou volta depois para revisar.</p>
+              <img class="mini" src="site/letra-b.webp" alt="Resposta certa: abelha começa com A" loading="lazy">
+            </div>
+            <div class="passo" data-telas="silaba-a,silaba-b" data-toque="49.6,61.1">
+              <div class="ic" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="8" height="10" rx="2"/><rect x="13.5" y="7" width="8" height="10" rx="2"/><path d="M12 10v4"/></svg></div>
+              <h3>Junta os sons</h3>
+              <p>B com I forma BI. Da letra para a sílaba, da sílaba para a palavra, e da palavra para a frase: um passo de cada vez.</p>
+              <img class="mini" src="site/silaba-b.webp" alt="B mais I forma BI" loading="lazy">
+            </div>
+            <div class="passo" data-telas="conta-t5,conta-b" data-toque="76.7,67.8">
+              <div class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="16.5" r="3"/></svg></div>
+              <h3>Conta brincando</h3>
+              <p>Ele toca em cada maçã para contar e depois escolhe o número. A matemática começa nas coisas que dá para ver.</p>
+              <img class="mini" src="site/conta-b.webp" alt="Contando cinco maçãs" loading="lazy">
+            </div>
+            <div class="passo" data-telas="fim" data-toque="">
+              <div class="ic" style="background:var(--sun2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg></div>
+              <h3>Ganha estrelas e prêmios</h3>
+              <p>Cada missão vale até 3 estrelas. A cada 10 missões o herói ganha um poder, um efeito ou uma roupa nova.</p>
+              <img class="mini" src="site/fim.webp" alt="Missão perfeita, três estrelas" loading="lazy">
+            </div>
+          </div>
+          <div>
+            <div class="fixo">
+              <div class="fone" id="fone-passos"><div>
+                <img loading="lazy" src="site/letra-a.webp" data-t="letra-a" alt="" class="on"><img loading="lazy" src="site/letra-b.webp" data-t="letra-b" alt="">
+                <img loading="lazy" src="site/silaba-a.webp" data-t="silaba-a" alt=""><img loading="lazy" src="site/silaba-b.webp" data-t="silaba-b" alt="">
+                <img loading="lazy" src="site/conta-t5.webp" data-t="conta-t5" alt=""><img loading="lazy" src="site/conta-b.webp" data-t="conta-b" alt="">
+                <img loading="lazy" src="site/fim.webp" data-t="fim" alt=""><span class="toque" id="toque"></span>
+              </div></div>
+              <div class="pontos" id="pontos"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="frase" id="frase">
+      <div class="sticky">
+        <div class="momentos" id="momentos" aria-hidden="true"></div>
+        <p class="f1">Pequenos momentos.</p>
+        <p class="f2">Grandes aprendizados.</p>
+        <p class="f3">Uma missão de poucos minutos por dia. Somadas, viram a primeira palavra lida sozinho e a primeira conta feita de cabeça.</p>
+      </div>
+    </section>
+    
+    <section class="band trilha">
+      <div class="wrap">
+        <div class="s-topo">
+          <div><h2>Um caminho inteiro, das vogais aos textos</h2><p class="lead" style="margin-top:16px">As missões seguem uma ordem pensada: cada uma usa o que ele aprendeu na anterior. Quando termina uma, a próxima se abre no mapa.</p></div>
+          <div class="cont"><div><b data-conta="100">100</b><span>missões de leitura</span></div><div><b data-conta="100">100</b><span>missões de matemática</span></div></div>
+        </div>
+        <div class="estradas">
+          <div class="estrada"><h3><i style="background:var(--orange)"></i>Leitura</h3><div class="fig" data-estrada="leitura" data-cor="#ff8a1f"></div></div>
+          <div class="estrada"><h3><i style="background:var(--purple)"></i>Matemática</h3><div class="fig" data-estrada="matematica" data-cor="#8e5bea"></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="herois" id="herois">
+      <div class="sticky"><div class="wrap">
+        <h2>Ele escolhe o herói. E vê o herói crescer junto.</h2>
+        <p class="lead" style="margin-top:14px">Menino ou menina, cada criança tem o seu personagem. Quanto mais missões, mais o personagem evolui.</p>
+        <div class="duo">
+          <div class="card-h"><div class="palco" data-palco="faisca"><img loading="lazy" src="personagens/faisca-basico.webp" alt="Super Faísca, roupa inicial" class="on"><img loading="lazy" src="personagens/faisca-esportivo.webp" alt="Super Faísca, roupa Craque Turbo"><img loading="lazy" src="personagens/faisca-heroi.webp" alt="Super Faísca, roupa de herói"></div>
+            <div><h3>Super Faísca</h3><div class="roupa" data-nome="faisca">Explorador da Faísca</div><div class="s-barra"><i data-barra></i></div><div class="marcos"><span>0</span><span>30</span><span>60 missões</span></div></div></div>
+          <div class="card-h"><div class="palco" data-palco="lumi"><img loading="lazy" src="personagens/fada-basica.webp" alt="Fada Lumi, roupa inicial" class="on"><img loading="lazy" src="personagens/fada-princesa.webp" alt="Fada Lumi, roupa de princesa"><img loading="lazy" src="personagens/fada-astronauta.webp" alt="Fada Lumi, roupa de astronauta"></div>
+            <div><h3>Fada Lumi</h3><div class="roupa" data-nome="lumi">Aprendiz das Estrelas</div><div class="s-barra"><i data-barra></i></div><div class="marcos"><span>0</span><span>30</span><span>60 missões</span></div></div></div>
+        </div>
+        <div class="s-premios" id="premios"></div>
+      </div></div>
+    </section>
+    
+    <section class="band pais" id="pais">
+      <div class="wrap">
+        <div data-scroll><div class="fone"><div><img class="on" src="site/pais.webp" alt="Área dos pais com o progresso da semana" loading="lazy"></div></div></div>
+        <div>
+          <h2>Você acompanha tudo, sem complicação</h2>
+          <p class="lead" style="margin-top:16px">A área dos pais mostra quanto tempo ele usou, o que já sabe e o que ainda precisa treinar. A entrada tem uma continha que só adulto resolve.</p>
+          <div class="lista">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Limite de tempo</b><span>15 minutos por dia já vêm marcados, como orienta a Sociedade Brasileira de Pediatria. Você pode mudar.</span></p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><p><b>Progresso de verdade</b><span>Gráfico da semana, missões feitas e as habilidades que ele já domina.</span></p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 18.5 17 17M7 17l-1.5 1.5M18.5 5.5 17 7"/><circle cx="12" cy="12" r="4"/></svg><p><b>Uma ideia para hoje</b><span>Se ele confunde B e D, o app sugere uma brincadeira rápida para fazer em casa.</span></p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h6M7 11h10"/></svg><p><b>Funciona sem som</b><span>Tudo que é falado também aparece escrito. Dá para usar no metrô ou na sala de espera.</span></p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="m3 3 18 18"/></svg><p><b>Funciona sem internet</b><span>Depois de entrar uma vez, o app abre mesmo sem conexão, na viagem ou no carro.</span></p></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><p><b>Seguro para crianças</b><span>Sem anúncios e sem links para fora. Os dados da criança ficam só no aparelho.</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="band metodo">
+      <div class="wrap">
+        <h2>Feito do jeito que a alfabetização funciona</h2>
+        <div class="s-grade">
+          <article><div class="ilu"><span class="tile" style="background:#2f80ed">B</span>+<span class="tile" style="background:var(--orange)">A</span>=<span class="tile" style="background:var(--green)">BA</span></div>
+            <h3>A sílaba como ponte</h3><p>Primeiro o som das letras, depois as sílabas e só então as palavras. É a fônica no padrão brasileiro de alfabetização.</p></article>
+          <article><div class="ilu"><svg width="170" height="70" viewBox="0 0 170 70"><g fill="#ff4d6d"><circle cx="18" cy="35" r="12"/><circle cx="44" cy="35" r="12"/><circle cx="70" cy="35" r="12"/></g><g fill="none" stroke="var(--ink2)" stroke-width="3"><circle cx="102" cy="22" r="6"/><circle cx="118" cy="22" r="6"/><circle cx="110" cy="44" r="6"/></g><text x="150" y="50" font-family="Fredoka" font-weight="700" font-size="44" fill="var(--purple)" text-anchor="middle">3</text></svg></div>
+            <h3>Ver, desenhar, contar</h3><p>Na matemática, cada ideia passa por objetos, depois por desenhos e por último pelo número. É o método de Singapura.</p></article>
+          <article><div class="ilu"><span class="bolha">Quase! Tente de novo.</span></div>
+            <h3>Errar faz parte</h3><p>O erro nunca vira bronca. Vem uma dica, e o que ele errou aparece de novo nos próximos dias até ficar fácil.</p></article>
+        </div>
+      </div>
+    </section>
+    
+    <section class="band s-preco" id="preco">
+      <div class="wrap">
+        <div class="ticket">
+          <div class="gratis">7 dias grátis</div>
+          <p class="valor">Depois, <b>R$ 29,90</b> por ano</p>
+          <p style="color:var(--ink2);font-weight:700">Menos de R$ 2,50 por mês, sem renovação automática.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>100 missões de leitura e 100 de matemática</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Voz em todas as perguntas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Área dos pais com o progresso</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem anúncios, funciona sem internet</li>
+          </ul>
+          <a class="s-btn sun" href="#entrar" data-aba="criar" style="width:100%">Criar conta grátis</a>
+        </div>
+        <div>
+          <h2>Teste primeiro. Decida depois.</h2>
+          <div class="linha-t">
+            <div><i>1</i><p><b>Hoje</b><span>Você cria a conta com e-mail ou Google. Não pedimos cartão.</span></p></div>
+            <div><i>2</i><p><b>Por 7 dias</b><span>Seu filho usa tudo, sem limite de missões.</span></p></div>
+            <div><i>3</i><p><b>Gostou?</b><span>Você paga R$ 29,90 por Pix e o acesso fica liberado por um ano.</span></p></div>
+            <div><i>4</i><p><b>Não gostou?</b><span>Não precisa fazer nada. Não existe cobrança automática.</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="band faq" id="duvidas">
+      <div class="wrap">
+        <h2>Dúvidas dos pais</h2>
+        <div class="s-grade">
+          <details><summary>Meu filho precisa saber ler para usar?</summary><p>Não. O app fala todas as perguntas em voz alta e usa imagens. A criança começa pelas vogais.</p></details>
+          <details><summary>Para qual idade é?</summary><p>Para crianças de 4 a 7 anos, do começo da alfabetização até as primeiras leituras. A matemática vai além, até multiplicação e frações.</p></details>
+          <details><summary>Funciona no celular e no tablet?</summary><p>Sim, em qualquer celular, tablet ou computador com navegador. Dá para instalar o ícone na tela inicial, como um aplicativo.</p></details>
+          <details><summary>Funciona sem internet?</summary><p>Sim. Depois de entrar com a sua conta, o app abre sem conexão por até 7 dias seguidos.</p></details>
+          <details><summary>Os dados do meu filho vão para a internet?</summary><p>Não. A conta é do adulto. O progresso da criança fica guardado só no aparelho.</p></details>
+          <details><summary>Como faço o pagamento?</summary><p>Por Pix, depois dos 7 dias grátis, se você quiser continuar. São R$ 29,90 por um ano inteiro.</p></details>
+        </div>
+      </div>
+    </section>
+    
+    <section class="band entrar-s" id="entrar">
+      <div class="wrap">
+        <div>
+          <h2 id="entrar-titulo">Comece hoje. Os primeiros 7 dias são por nossa conta.</h2>
+          <p class="lead" id="entrar-texto" style="margin-top:16px">Crie a conta em menos de um minuto, entregue o tablet e veja a primeira missão acontecer.</p>
+          <div class="s-par"><img src="personagens/faisca-basico.webp" alt="" loading="lazy"><img src="personagens/fada-basica.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="s-login com-abas" id="login-cartao">
+          <div class="s-abas" id="login-abas"><button type="button" data-modo="criar" class="on">Criar conta</button><button type="button" data-modo="entrar">Entrar</button></div>
+          <h3 class="s-login-tit" id="login-titulo">Criar conta</h3>
+          <p class="s-login-sub" id="login-sub">7 dias grátis. Depois, você decide se continua.</p>
+          <div id="area-google" class="escondido">
+            <button id="btn-google" type="button" class="s-btn google"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#ffc107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#ff3d00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4caf50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="txt-google">Criar conta com o Google</span></button>
+            <div class="ou">ou com e-mail</div>
+          </div>
+          <label id="lbl-nome" class="escondido">Seu nome <input id="login-nome" autocomplete="name" maxlength="60" placeholder="Como podemos chamar você?"></label>
+          <label id="lbl-celular" class="escondido">Celular com DDD (WhatsApp) <input id="login-celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="(11) 91234-5678"></label>
+          <label>E-mail <input id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com"></label>
+          <label id="lbl-senha">Senha <input id="login-senha" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres"></label>
+          <label id="lbl-aceite" class="aceite escondido"><input type="checkbox" id="login-aceite"> <span>Sou maior de 18 anos, responsável pela criança, e li a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+          <button id="btn-login" type="button" class="s-btn sun">Criar conta e começar</button>
+          <p id="login-msg" class="login-msg" role="status" aria-live="polite"></p>
+          <div class="peq">
+            <button id="lnk-esqueci" type="button" class="link">Esqueci minha senha</button>
+            <button id="lnk-criar" type="button" class="link escondido">Criar conta — 7 dias grátis</button>
+            <button id="lnk-entrar" type="button" class="link escondido">Já tenho conta: entrar</button>
+            <button id="lnk-outra" type="button" class="link escondido">Usar outra conta</button>
+            <span>Sem cartão de crédito</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    </main>
+    
+    <footer>
+      <div class="wrap">
+        <div><div class="logo" style="color:#fff">Eduke <span class="kids"><b>K</b><b>i</b><b>d</b><b>s</b></span></div><p class="lema">Pequenos momentos. Grandes aprendizados.</p><p style="margin-top:8px">Leitura e matemática para crianças de 4 a 7 anos.</p><p style="margin-top:4px">© 2026 Eduke Kids</p></div>
+        <nav><a href="#como">Como funciona</a><a href="#pais">Para os pais</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a><a href="#entrar">Entrar</a><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></nav>
+      </div>
+    </footer>
+    <div class="barra-cta" id="barra-cta"><a class="s-btn sun" href="#entrar" data-aba="criar">Começar 7 dias grátis</a></div>
+</section>
+
+<div id="app">
 
   <!-- ACESSO BLOQUEADO / TESTE ENCERRADO -->
   <section id="tela-bloqueado" class="tela">
@@ -344,6 +571,7 @@
 <script src="motor.js"></script>
 <script src="conta.js"></script>
 <script src="vozes.js"></script>
+<script src="site.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

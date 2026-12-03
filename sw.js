@@ -1,8 +1,8 @@
 /* Service worker do Super Faísca: guarda o app no aparelho para funcionar sem internet.
    Ao publicar uma versão nova, aumente o número em VERSAO para o tablet baixar os arquivos novos. */
-const VERSAO = "super-faisca-v15";
+const VERSAO = "super-faisca-v16";
 const ARQUIVOS = [
-  "./", "./index.html", "./style.css", "./app.js", "./curriculo.js", "./curriculo_extra.js", "./motor.js", "./conta.js", "./config.js", "./vozes.js",
+  "./", "./index.html", "./style.css", "./site.css", "./site.js", "./app.js", "./curriculo.js", "./curriculo_extra.js", "./motor.js", "./conta.js", "./config.js", "./vozes.js",
   "./manifest.webmanifest", "./privacidade.html",
   "./personagens/faisca-basico.webp", "./personagens/faisca-esportivo.webp", "./personagens/faisca-heroi.webp",
   "./personagens/fada-basica.webp", "./personagens/fada-princesa.webp", "./personagens/fada-astronauta.webp",
